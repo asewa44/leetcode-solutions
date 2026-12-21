@@ -1,0 +1,34 @@
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+
+# Тестовые списки: [1, 2, 4] и [1, 3, 4]
+list1 = ListNode(1, ListNode(2, ListNode(4)))
+list2 = ListNode(1, ListNode(3, ListNode(4)))
+
+# Слияние
+dummy = ListNode()
+tail = dummy
+
+while list1 and list2:
+    if list1.val <= list2.val:
+        tail.next = list1
+        list1 = list1.next
+    else:
+        tail.next = list2
+        list2 = list2.next
+    tail = tail.next
+
+tail.next = list1 or list2
+merged = dummy.next
+
+# Вывод в терминал VS Code
+result = []
+curr = merged
+while curr:
+    result.append(curr.val)
+    curr = curr.next
+
+print(result)  # [1, 1, 2, 3, 4, 4]
